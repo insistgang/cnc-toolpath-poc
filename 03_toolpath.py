@@ -46,7 +46,8 @@ TOK = re.compile(r"([A-Za-z])\s*([-+]?\d*\.?\d+)")
 
 def parse_nc(path):
     """把 .nc 解析成刀心轨迹段列表；X 按直径编程换算为半径"""
-    txt = open(path, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as source:
+        txt = source.read()
     txt = re.sub(r"\([^)]*\)", "\n", txt, flags=re.S)   # 去掉全部 (中文注释)
     segs, pos, modal, tool = [], (280.0, 130.0), None, None
     for raw in txt.splitlines():

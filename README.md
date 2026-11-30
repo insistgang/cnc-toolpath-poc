@@ -32,10 +32,14 @@
 复现：
 
 ```bash
-cd 03-Projects/2026-10-28-CNC-GCode-PoC
+cd cnc-toolpath-poc
 python 01_part_drawing.py      # 出工程图
 python 03_toolpath.py          # 出刀路仿真（读 02_stepped_shaft.nc）
 ```
+
+以上绘图命令会覆盖当前目录的同名图件。保留交付物的离线复跑可用
+`python3 verify_offline.py`，它只在临时目录生成图件并检查几何、模态移动和文件错误分支。
+依赖与验证边界见 [OFFLINE_ACCEPTANCE.md](OFFLINE_ACCEPTANCE.md)。
 
 ---
 
